@@ -1,4 +1,4 @@
-# Day 0 — Repository verification
+# Day 0 - Repository verification
 
 ## What I did
 - Confirmed the project folder exists at `/home/ennnaftchi/Projects/linux-hardening-lab`.
