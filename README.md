@@ -244,20 +244,20 @@ Start: Thursday 10 December 2026. End: 29 December 2026. Slack is zero on every 
 
 ```mermaid
 flowchart LR
-    L(["Learner"])
+    L[Learner]
 
-    subgraph SYS["Linux Hardening Lab"]
-        UC1(["Provision lab"])
-        UC2(["Snapshot and restore VM"])
-        UC3(["Run baseline audit"])
-        UC4(["Reconnaissance"])
-        UC5(["Exploit misconfiguration"])
-        UC6(["Inspect denials and counters"])
-        UC7(["Apply hardening control"])
-        UC8(["Verify control"])
-        UC9(["Review detection evidence"])
-        UC10(["Rebuild target from code"])
-        UC11(["Final assessment"])
+    subgraph SYS [Linux Hardening Lab]
+        UC1(Provision lab)
+        UC2(Snapshot and restore VM)
+        UC3(Run baseline audit)
+        UC4(Reconnaissance)
+        UC5(Exploit misconfiguration)
+        UC6(Inspect denials and counters)
+        UC7(Apply hardening control)
+        UC8(Verify control)
+        UC9(Review detection evidence)
+        UC10(Rebuild target from code)
+        UC11(Final assessment)
     end
 
     L --- UC1
@@ -272,9 +272,9 @@ flowchart LR
     L --- UC10
     L --- UC11
 
-    UC7 -- "includes" --> UC8
-    UC5 -. "extends" .-> UC4
-    UC10 -- "includes" --> UC1
+    UC7 -- includes --> UC8
+    UC5 -. extends .-> UC4
+    UC10 -- includes --> UC1
 ```
 
 ### 9.2 Class diagram
@@ -282,57 +282,57 @@ flowchart LR
 ```mermaid
 classDiagram
     class Lab {
-        +String name
-        +String hostSpec
+        +name
+        +hostSpec
     }
     class Network {
-        +String name
-        +String cidr
-        +String forwardingMode
+        +name
+        +cidr
+        +forwardingMode
     }
     class VM {
-        +String name
-        +String role
-        +String ipAddress
-        +int ramGB
-        +int vcpu
-        +String os
+        +name
+        +role
+        +ipAddress
+        +ramGB
+        +vcpu
+        +os
     }
     class Snapshot {
-        +String name
-        +String stage
-        +Date createdAt
+        +name
+        +stage
+        +createdAt
     }
     class Control {
-        +String id
-        +String focusArea
-        +String status
+        +id
+        +focusArea
+        +status
     }
     class Finding {
-        +String source
-        +String severity
-        +String status
+        +source
+        +severity
+        +status
     }
     class Attack {
-        +String name
-        +String technique
-        +String expectedLogEvidence
+        +name
+        +technique
+        +expectedLogEvidence
     }
     class DetectionRule {
-        +String name
-        +String logSource
-        +String ruleText
+        +name
+        +logSource
+        +ruleText
     }
 
-    Lab "1" *-- "1..*" Network : contains
-    Lab "1" *-- "1..*" VM : contains
-    VM "1" *-- "0..*" Snapshot : has
-    Finding "*" --> "1" VM : refers to
-    Finding "*" --> "1" Control : refers to
-    Attack "*" --> "1" VM : targets
-    DetectionRule "*" --> "1" Attack : covers
-    Control "1" --> "1..*" Attack : verified by
-    Control "1" --> "1..*" Finding : verified by
+    Lab *-- Network
+    Lab *-- VM
+    VM *-- Snapshot
+    Finding --> VM
+    Finding --> Control
+    Attack --> VM
+    DetectionRule --> Attack
+    Control --> Attack
+    Control --> Finding
 ```
 
 ### 9.3 Learning loop
@@ -419,7 +419,7 @@ The lab turns Linux hardening into a cycle of evidence. Each control is tested a
 - CIS. *CIS Benchmarks*. https://www.cisecurity.org/cis-benchmarks
 - DISA. *STIGs*. https://public.cyber.mil/stigs/
 - ComplianceAsCode. *SCAP Security Guide*. https://github.com/ComplianceAsCode/content
-- Red Hat. *Using SELinux*, RHEL 9. https://docs.redhat.com
+- Red Hat. *Using SELinux*, RHEL 9. https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/9/html/using_selinux/index
 - Fedora Project. *Fedora Documentation*. https://docs.fedoraproject.org
 - Netfilter. *nftables wiki*. https://wiki.nftables.org
 - firewalld. *Documentation*. https://firewalld.org/documentation/
@@ -428,6 +428,6 @@ The lab turns Linux hardening into a cycle of evidence. Each control is tested a
 - Debian. *Documentation*. https://www.debian.org/doc/
 - systemd. *systemd.exec(5)*. https://www.freedesktop.org/software/systemd/man/systemd.exec.html
 - Ansible. *Documentation*. https://docs.ansible.com
-- Rosen, R. *Linux Kernel Networking*. Apress.
+- Rosen, R. *Linux Kernel Networking: Implementation and Theory*. Apress.
 - MITRE. *ATT&CK*. https://attack.mitre.org
-- Lynis. *Documentation*. https://cisofy.com/lynis/
+- CISOfy. *Lynis Documentation*. https://cisofy.com/documentation/lynis/
