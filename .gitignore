@@ -1,0 +1,18 @@
+# Virtual machine disk images (too large, contain system data, must not be in Git)
+*.qcow2
+*.img
+*.iso
+*.vdi
+*.vmdk
+
+# Ansible temporary files
+*.retry
+.ansible/
+
+# Log files
+*.log
+
+# Editor and OS junk files
+.vscode/
+.DS_Store
+Thumbs.db
