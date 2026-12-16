@@ -1,5 +1,7 @@
 # Linux Hardening Lab
 
+
+> **Status: halted.** This project is paused for now. The content below is kept as-is for reference and may be resumed later.
 A personal lab for learning Linux hardening by attacking and defending isolated virtual machines on a Fedora host.
 
 ---
